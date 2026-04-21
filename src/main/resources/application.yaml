@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: Key_manager
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/keys_db
+    username: postgres
+    password: postgres
+
+    jpa:
+      hibernate:
+        ddl-auto: none
+      show-sql: true
+
+    liquibase:
+      change-log: classpath:db/changelog/db.changelog-master.yaml

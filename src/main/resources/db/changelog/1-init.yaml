@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: v.rataiko
+      changes:
+        - createTable:
+            tableName: organization
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+
+        - createTable:
+            tableName: access_key
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: key
+                  type: UUID
+              - column:
+                  name: start_date
+                  type: DATE
+              - column:
+                  name: end_date
+                  type: DATE
+              - column:
+                  name: organization_id
+                  type: BIGINT
+              - column:
+                  name: blocked
+                  type: BOOLEAN
+
+        - addForeignKeyConstraint:
+            constraintName: fk_access_key_organization
+            baseTableName: access_key
+            baseColumnNames: organization_id
+            referencedTableName: organization
+            referencedColumnNames: id
